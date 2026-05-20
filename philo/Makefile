@@ -1,0 +1,43 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: maxrmax <maxrmax>                          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/04/14 16:10:04 by maxrmax           #+#    #+#              #
+#    Updated: 2025/10/02 21:13:48 by maxrmax          ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+NAME		= philo
+CFLAGS		= -Wall -Wextra -Werror -pthread #-g -O0
+
+SRC			= main parsing safe_func dinner init utils monitor sync_utils getter_setter
+SRCS		= $(addsuffix .c, $(SRC))
+
+OBJ_DIR		= obj
+OBJS		= $(SRCS:%.c=$(OBJ_DIR)/%.o)
+
+all: ${NAME}
+
+$(OBJ_DIR)/%.o: %.c
+				@$(CC) ${CFLAGS} -c $< -o $@
+
+$(OBJ_DIR):
+				@mkdir -p $(OBJ_DIR)
+
+${NAME}: 		$(OBJ_DIR) $(OBJS)
+				@$(CC) $(OBJS) $(CFLAGS) -o $(NAME)
+				@echo "/// compiled: $(NAME) ///"
+
+clean:
+				@rm -rf ${OBJ_DIR}
+				@echo "/// cleaning.. ///"
+
+fclean: 		clean
+				@rm -f ${NAME}
+
+re: 			fclean all
+
+.PHONY:			all clean fclean re
